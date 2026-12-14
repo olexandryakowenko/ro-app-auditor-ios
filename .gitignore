@@ -1,0 +1,14 @@
+# Xcode
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.app/
+
+# Local RO App exports (never commit business records)
+SeedAuditRows_*.json
+ROApp_Audit_*_API_Snapshot.zip
+*.csv
