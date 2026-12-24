@@ -3,6 +3,7 @@ const reply = (status, data = {}) => Response.json(data, {
   status, headers: {"cache-control":"private, no-store","x-content-type-options":"nosniff"}
 });
 const eventNames = new Set([
+  "Booking.Created", "Booking.Status.Changed", "Booking.Time.Changed", "Booking.Assignee.Changed", "Booking.Deleted",
   "Order.Created", "Order.Amount.Changed", "Order.Status.Changed", "Order.Deleted",
   "Sale.Created", "Sale.Deleted", "Invoice.Created", "Invoice.Status.Changed", "Invoice.Deleted"
 ]);
