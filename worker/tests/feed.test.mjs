@@ -44,3 +44,14 @@ test("strict paths, content type, size and missing config",async()=>{
  assert.equal((await handle(req(h,"a".repeat(66000)),env,feed)).status,413);
  assert.equal((await handle(new Request(origin+"/v1/revision?token=x"),env,feed)).status,400);
 });
+test("public scheduling events only signal a revision",async()=>{
+ for(const name of ["Booking.Created","Booking.Status.Changed","Booking.Time.Changed","Booking.Assignee.Changed","Booking.Deleted"]){
+   const before=await (await read()).json();
+   const id=randomUUID();
+   assert.deepEqual(await (await post(id,name)).json(),{ok:true});
+   const after=await (await read()).json();
+   assert.ok(after.revision>before.revision);
+   await post(id,name);
+   assert.deepEqual(await (await read()).json(),after);
+ }
+});
